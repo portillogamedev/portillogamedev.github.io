@@ -1,0 +1,55 @@
+/* Base común de toda la web: fantasía oscura de videojuego (26-12-2026). Negro, sangre y brasa; imágenes del juego a color */
+@font-face{font-family:"Barlow C";src:url(fuentes/barlow.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Alegreya";src:url(fuentes/alegreya.woff) format("woff");font-weight:400 900;font-display:swap}
+:root{--tinta:#0a0706;--brasa:#ff7a2c;--hueso:#ece4d4;--sangre:#a90f0b;--viva:#d3190f;--oro:#eac270;--gris:#a39c8e;--aire:clamp(18px,5vw,84px);--barlow:"Barlow C","Arial Narrow",sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:58px;-webkit-text-size-adjust:100%;background:var(--tinta)}
+html[data-lang=es] body [lang=en],html[data-lang=en] body [lang=es]{display:none!important}
+body{margin:0;background:var(--tinta);color:var(--hueso);font:19px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+img,video,canvas,svg{display:block;max-width:100%}
+h1,h2,h3,p,figure,ul,dl,dd{margin:0;padding:0}
+h1,h2{font:600 clamp(2.3rem,4.8vw,4.3rem)/1.04 var(--barlow);text-wrap:balance}
+.grande{font-size:clamp(1.4rem,2.5vw,2.1rem);line-height:1.26;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--viva)}
+:focus-visible{outline:3px solid var(--viva);outline-offset:3px}
+::selection{background:var(--sangre);color:#fff}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:12px;top:12px;z-index:99;background:var(--tinta);padding:8px 14px}
+.boton{position:relative;display:inline-flex;align-items:center;min-height:54px;padding:0 32px;background:linear-gradient(#c3200f,#730c07);color:#fff3e2;font:600 1.2rem var(--barlow);text-decoration:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:filter .2s,padding .2s}
+.boton:hover{color:#fff;filter:brightness(1.3);padding:0 40px}
+.boton.hueco{background:linear-gradient(#3a2b25,#1d1512)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.pegado{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+
+/* cabecera */
+.cabecera{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:22px;height:58px;padding:0 var(--aire);background:var(--tinta);color:var(--hueso)}
+.cabecera .marca img{width:40px;height:40px}
+.cabecera nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+.cabecera nav a,.menu a{font:600 1.1rem var(--barlow);text-decoration:none;padding:10px 0}
+.cabecera nav a[href$="apoya/"],.menu a[href$="apoya/"]{background:linear-gradient(#c3200f,#7d0d07);color:#fff;padding:6px 16px;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}.menu a[href$="apoya/"]{padding:12px 16px;margin-top:8px}
+.cabecera nav a:hover,.cabecera [aria-current]{color:#ff5a45}
+.idioma{display:flex;gap:8px;font:600 1rem var(--barlow);padding:12px 4px}
+.idioma span{opacity:.6}html[data-lang=es] .i-es,html[data-lang=en] .i-en{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.menu{display:none}.menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+.menu i{width:26px;height:14px;border-block:3px solid}.menu div{position:absolute;right:0;top:100%;width:min(300px,100vw);background:var(--tinta);display:grid;padding:14px 24px 22px}
+@media(max-width:860px){.cabecera nav{display:none}.idioma{margin-left:auto}.cabecera{gap:10px}.menu{display:block}.menu a{padding:12px 0;font-size:1.3rem}}
+
+/* avance de la página: la barra de vigor */
+.vigor{position:fixed;z-index:51;left:0;top:56px;width:100%;height:3px;background:linear-gradient(90deg,#7d0d07,var(--brasa));transform:scaleX(0);transform-origin:0 0}
+.ceniza{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+.astro{border-radius:50%;background:radial-gradient(circle at 42% 34%,#f0401c,#c81a0e 48%,#7c0d08)}
+
+.redes{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px}.redes a{padding:8px 0}
+footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;padding:22px var(--aire);background:#000;font-size:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.ceniza{display:none}}
+
+/* estado del juego: en desarrollo, Steam y apoyo. Se repite en toda la web */
+.estado{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:600 1.15rem/1.2 var(--barlow)}
+.estado b{font-weight:600;background:#ffb04a;color:#1a0d04;padding:5px 11px}
+.apoyo{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px clamp(30px,6vw,100px);align-items:center;padding:clamp(64px,11vh,130px) var(--aire);background:linear-gradient(100deg,#5c0e07,#2a0a06 70%)}
+.apoyo h2{margin-top:18px}.apoyo p.grande{margin-top:18px;max-width:27em}
+.apoyo ul{list-style:none;display:grid;gap:12px}.apoyo li a,.apoyo li>span{display:block;padding:18px 22px;background:#0a0706b3;text-decoration:none;transition:background .2s}.apoyo li a:hover{background:var(--sangre);color:#fff}
+.apoyo li strong{display:block;font:600 1.6rem/1.15 var(--barlow)}.apoyo li .pri{background:linear-gradient(#d3260f,#8c1108);color:#fff}
+@media(max-width:860px){.apoyo{grid-template-columns:minmax(0,1fr)}}

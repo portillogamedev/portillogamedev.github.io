@@ -1,0 +1,24 @@
+/* La Torre de Ysmael: noche morada, luna roja y el amarillo de su título. Escenas sacadas del propio juego */
+@font-face{font-family:"Cinzel T";src:url(fuentes/cinzel.woff) format("woff");font-display:swap}
+:root{--tinta:#0b0710;--luz:#ffd45a}
+.boton{background:linear-gradient(#a3264a,#5d1230)}
+.torre{position:relative;isolation:isolate;height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:calc(58px + 10svh) var(--aire) 4svh}
+.torre video{position:absolute;inset:58px 0 0;z-index:-2;width:100%;height:calc(100% - 58px);object-fit:cover;object-position:50% 0;image-rendering:pixelated}
+.torre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 56%,#0b0710d9 76%,var(--tinta))}
+.torre h1{font:400 min(7.6vw,13.5svh)/1.02 "Cinzel T",serif;color:#ffd21e;text-shadow:0 .05em 0 #000,0 0 .5em #000c;text-transform:uppercase}.torre h1 span{display:block}
+.pie-torre .grande{max-width:24em;margin-inline:auto;text-shadow:0 2px 12px #000}.pie-torre .acciones{justify-content:center;margin-top:22px}.nota{margin-top:12px;color:#d9cbe0}
+.historia{padding:clamp(70px,14vh,150px) var(--aire);display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(30px,6vw,100px)}
+.escenas{display:grid;gap:clamp(56px,10vh,110px);padding:0 var(--aire)}
+.escenas article{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.escenas article:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}.escenas article:nth-child(2) img{order:1}
+.escenas img{width:100%;height:auto}.escenas h2{font-size:clamp(2.1rem,3.6vw,3.4rem);color:var(--luz)}.escenas p{margin-top:16px;font-size:1.2rem;max-width:28em}
+.mas{list-style:none;padding:clamp(70px,13vh,140px) var(--aire);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px clamp(22px,3vw,48px)}
+.mas h3{font:600 1.8rem/1.1 var(--barlow);color:var(--luz)}.mas p{margin-top:8px}
+.capturas{padding:0 var(--aire) clamp(70px,13vh,140px)}.capturas div{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.capturas img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.descargar{padding:clamp(70px,13vh,140px) var(--aire);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px clamp(30px,6vw,100px);background:linear-gradient(110deg,#3b0f2e,#1a0a1f 70%)}
+.descargar .grande{margin-top:16px;max-width:25em}.descargar .acciones{margin-top:26px}
+.descargar details{margin-top:26px;max-width:36em}.descargar summary{cursor:pointer;padding:10px 0;font:600 1.15rem var(--barlow);color:var(--luz)}.descargar details p+p{margin-top:12px}
+.descargar dl{align-self:start}.descargar dl div{display:grid;grid-template-columns:7em 1fr;gap:14px;padding:13px 0;border-bottom:1px solid #ffffff24}.descargar dt{font:600 1.15rem/1.45 var(--barlow);color:var(--luz)}
+@media(max-width:860px){.torre h1{font-size:min(12.4vw,11svh)}.historia,.descargar,.escenas article,.escenas article:nth-child(2){grid-template-columns:minmax(0,1fr)}.escenas article:nth-child(2) img{order:0}.mas{grid-template-columns:repeat(2,minmax(0,1fr))}.capturas div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.mas{grid-template-columns:minmax(0,1fr)}.pie-torre .boton{padding:0 24px}}

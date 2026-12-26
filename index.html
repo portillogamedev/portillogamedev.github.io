@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es" data-title-es="portillogamedev — juegos independientes" data-title-en="portillogamedev — independent games">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>portillogamedev — juegos independientes</title>
+<meta name="description" content="portillogamedev: juegos independientes hechos en Godot. La Torre de Ysmael, gratis para Windows, y G.A.R.R.A., un souls de mundo abierto con dinosaurios.">
+<meta name="theme-color" content="#0b0a0a">
+<meta property="og:title" content="portillogamedev">
+<meta property="og:description" content="Juegos independientes hechos en Godot. La Torre de Ysmael, gratis, y G.A.R.R.A., un souls con dinosaurios.">
+<meta property="og:image" content="https://portillogamedev.github.io/media/marca/compartir-dev.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/marca/lobo-64.png">
+<link rel="apple-touch-icon" href="media/marca/lobo-180.png">
+
+<link rel="stylesheet" href="css/base.css?v=46">
+<link rel="stylesheet" href="css/inicio.css?v=46">
+<script>(function(){try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("pgd-lang")||((navigator.language||"es").toLowerCase().indexOf("es")===0?"es":"en");l=l==="en"?"en":"es";document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l;}catch(e){}document.documentElement.classList.add("js");})();</script>
+</head>
+<body>
+<a class="saltar" href="#contenido"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cabecera">
+  <a class="marca" href="./" aria-label="portillogamedev"><img src="media/marca/lobo-64.png" alt="" width="40" height="40"></a>
+  <nav aria-label="portillogamedev"><a href="#juego"><span lang="es">Mis juegos</span><span lang="en">My games</span></a><a href="#sobre"><span lang="es">Quién soy</span><span lang="en">About</span></a><a href="#redes"><span lang="es">Redes</span><span lang="en">Social</span></a><a href="garra/apoya/"><span lang="es">Apoya</span><span lang="en">Support</span></a></nav>
+  <button class="idioma" type="button" aria-label="Cambiar idioma / Change language"><span class="i-es">ES</span><span class="i-en">EN</span></button>
+  <details class="menu"><summary aria-label="Menú / Menu"><i></i></summary><div onclick="this.parentNode.open=false"><a href="#juego"><span lang="es">Mis juegos</span><span lang="en">My games</span></a><a href="#sobre"><span lang="es">Quién soy</span><span lang="en">About</span></a><a href="#redes"><span lang="es">Redes</span><span lang="en">Social</span></a><a href="garra/apoya/"><span lang="es">Apoya</span><span lang="en">Support</span></a></div></details>
+</header>
+<main id="contenido">
+<section class="titulo">
+  <div class="fondos">
+    <div class="f on" data-f="lobo"><div class="astro"></div><pre class="codigo" aria-hidden="true"><i>extends</i> Node
+
+<i>const</i> EQUIPO := 1
+<i>var</i> juegos := ["La Torre de Ysmael", "G.A.R.R.A."]
+
+
+<i>func</i> _ready():
+    <i>for</i> juego <i>in</i> juegos:
+        <i>while</i> <i>not</i> juego.divertido():
+            juego.probar()
+            juego.romper()
+            juego.arreglar()
+        juego.publicar()
+
+
+<i>func</i> _process(_delta):
+    <i>if</i> idea_nueva():
+        apuntar_en_la_libreta()</pre><img class="lobo" src="media/marca/lobo-heroe.svg" alt="Logo de portillogamedev: un lobo ante una luna roja" width="512" height="512" fetchpriority="high"></div>
+    <div class="f" data-f="ysmael"><img src="media/ysmael/torre.webp?v=1" alt="" loading="lazy"></div>
+    <div class="f" data-f="garra"><img src="media/capturas/selva_cascada.webp" alt="" loading="lazy"></div>
+  </div>
+  <div class="mando">
+    <h1>Portillo Gamedev</h1>
+    <p class="grande"><span lang="es">Diseño, programo y monto mis propios juegos, desde España.</span><span lang="en">I design, code and build my own games, from Spain.</span></p>
+    <ul class="opciones"><li><a href="ysmael/" data-f="ysmael" class=on><b><span lang="es">La Torre de Ysmael</span><span lang="en">La Torre de Ysmael</span></b><span><span lang="es">Rol por turnos y fantasía oscura. Juego completo y gratis.</span><span lang="en">Turn-based dark fantasy RPG. Full game, for free.</span></span></a></li><li><a href="garra/" data-f="garra"><b><span lang="es">G.A.R.R.A.</span><span lang="en">G.A.R.R.A.</span></b><span><span lang="es">Souls de mundo abierto. En desarrollo, próximamente en Steam.</span><span lang="en">Open-world souls-like. In development, coming to Steam.</span></span></a></li><li><a href="#sobre" data-f="lobo"><b><span lang="es">Quién soy</span><span lang="en">Who I am</span></b><span><span lang="es">Una sola persona detrás de todo.</span><span lang="en">One person behind all of it.</span></span></a></li><li><a href="#redes" data-f="lobo"><b><span lang="es">Redes</span><span lang="en">Social</span></b><span><span lang="es">YouTube, Instagram, TikTok y Discord.</span><span lang="en">YouTube, Instagram, TikTok and Discord.</span></span></a></li><li><a href="garra/apoya/" data-f="lobo"><b><span lang="es">Apoya</span><span lang="en">Support</span></b><span><span lang="es">Echa una mano, cueste dinero o no.</span><span lang="en">Lend a hand, whether it costs money or not.</span></span></a></li></ul>
+  </div>
+  <p class="teclas" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> <span lang="es">Moverse</span><span lang="en">Move</span></span><span><kbd>Intro</kbd> <span lang="es">Elegir</span><span lang="en">Select</span></span></p>
+</section>
+
+<section class="partidas" id="juego"><h2><span lang="es">Elige partida</span><span lang="en">Choose a save</span></h2>
+  <a class="partida ysmael" href="ysmael/"><video data-auto muted loop playsinline preload="none" poster="media/ysmael/torre.webp?v=1"><source src="media/ysmael/torre.mp4?v=1" type="video/mp4"></video>
+    <div><h3>La Torre de Ysmael</h3><p class="grande"><span lang="es">Sube piso a piso una torre que respira, doma a sus criaturas y reconstruye la aldea que hay a sus pies. Rol por turnos en pixel art.</span><span lang="en">Climb a breathing tower floor by floor, tame its creatures and rebuild the village at its foot. A turn-based RPG in pixel art.</span></p>
+    <p class="estado"><b><span lang="es">Gratis</span><span lang="en">Free</span></b><span lang="es">Juego completo, para Windows.</span><span lang="en">Full game, for Windows.</span></p><span class="boton"><span lang="es">Ver y descargar</span><span lang="en">See and download</span></span></div></a>
+  <a class="partida" href="garra/"><video data-auto muted loop playsinline preload="none" poster="media/video/portada.webp"><source src="media/video/portada.mp4?v=2" type="video/mp4"></video>
+    <div><h3>G.A.R.R.A.</h3><p class="grande"><span lang="es">Un souls de mundo abierto en una isla llena de dinosaurios. Un jefe en cada región y tú con un hacha.</span><span lang="en">An open-world souls-like on an island full of dinosaurs. A boss in every region, and you with an axe.</span></p>
+    <p><span lang="es">En desarrollo. Próximamente en Steam, para PC.</span><span lang="en">In development. Coming to Steam, for PC.</span></p><span class="boton"><span lang="es">Continuar</span><span lang="en">Continue</span></span></div></a>
+  <div class="partida vacia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h2v11H5V10zm2 0h6V7a3 3 0 0 0-6 0zm3 4a1.6 1.6 0 0 0-.8 3V19h1.6v-2a1.6 1.6 0 0 0-.8-3z"/></svg>
+    <div><h3><span lang="es">Bloqueada</span><span lang="en">Locked</span></h3><p><span lang="es">Cuando termine G.A.R.R.A. vendrá otro juego. Todavía no digo cuál.</span><span lang="en">When G.A.R.R.A. is done there will be another game. I am not saying which yet.</span></p></div></div>
+</section>
+
+<section class="apoyo" id="apoyo">
+  <div><p class="estado"><b><span lang="es">Juego en desarrollo</span><span lang="en">Game in development</span></b></p>
+    <h2><span lang="es">G.A.R.R.A. saldrá en Steam, para PC</span><span lang="en">G.A.R.R.A. is coming to Steam, for PC</span></h2>
+    <p class="grande"><span lang="es">Lo hago yo solo, en mi tiempo libre. Todo lo que ves aquí es el juego de verdad, y va a mejorar mucho antes de salir. Tu apoyo cuenta mucho para que llegue lejos.</span><span lang="en">I make it on my own, in my free time. Everything you see here is the real game, and it will get much better before release. Your support goes a long way.</span></p></div>
+  <ul>
+    <li><a class="pri" href="garra/apoya/"><strong><span lang="es">Apoya el proyecto</span><span lang="en">Support the project</span></strong><span lang="es">Con dinero o sin él: aquí te cuento cómo.</span><span lang="en">With money or without it: here is how.</span></a></li>
+    <li><a data-steam hidden href="#"><strong><span lang="es">Lista de deseados en Steam</span><span lang="en">Wishlist on Steam</span></strong><span lang="es">Es gratis y es lo que más ayuda.</span><span lang="en">It is free, and it helps the most.</span></a><span data-steam-pendiente><strong><span lang="es">Próximamente en Steam</span><span lang="en">Coming to Steam</span></strong><span lang="es">La página aún no está abierta. En cuanto lo esté, podrás añadirlo desde aquí a tu lista de deseados.</span><span lang="en">The page is not open yet. As soon as it is, you will be able to wishlist it from here.</span></span></li>
+    <li><a href="https://www.youtube.com/@portillogamedev" target="_blank" rel="noopener"><strong><span lang="es">Suscríbete en YouTube</span><span lang="en">Subscribe on YouTube</span></strong><span lang="es">Es gratis y ayuda mucho.</span><span lang="en">It is free and it helps a lot.</span></a></li>
+  </ul>
+</section>
+
+<section class="sobre" id="sobre"><figure class="editor" aria-hidden="true"><figcaption>portillogamedev.gd</figcaption><div><ul><li>Portillogamedev<ul><li>LaTorreDeYsmael</li><li>GARRA<ul><li>Isla</li><li>Jefes</li></ul></li><li>SiguienteJuego</li></ul></li></ul><pre><i>extends</i> Node
+
+<i>const</i> EQUIPO := 1
+<i>var</i> juegos := ["La Torre de Ysmael", "G.A.R.R.A."]
+
+
+<i>func</i> _ready():
+    <i>for</i> juego <i>in</i> juegos:
+        <i>while</i> <i>not</i> juego.divertido():
+            juego.probar()
+            juego.romper()
+            juego.arreglar()
+        juego.publicar()
+
+
+<i>func</i> _process(_delta):
+    <i>if</i> idea_nueva():
+        apuntar_en_la_libreta()</pre></div></figure>
+  <div><h2><span lang="es">Soy Cristian</span><span lang="en">I'm Cristian</span></h2>
+  <p class="grande"><span lang="es">Detrás de portillogamedev no hay nadie más. Diseño, programo y monto mis juegos en Godot.</span><span lang="en">There is no one else behind portillogamedev. I design, code and build my games in Godot.</span></p>
+  <p><span lang="es">Me gustan los juegos que castigan y recompensan, los mundos que dan miedo de verdad y las criaturas que no están ahí de adorno. Lo que voy haciendo lo enseño en YouTube: avances, peleas completas contra jefes y paseos por la isla.</span><span lang="en">I like games that punish and reward, worlds that are genuinely scary, and creatures that are not just set dressing. I show what I am working on on YouTube: trailers, full boss fights and walks across the island.</span></p></div>
+</section>
+
+<section class="seguir" id="redes"><h2><span lang="es">Sígueme la pista</span><span lang="en">Follow the trail</span></h2><ul><li><a href="https://www.youtube.com/@portillogamedev" target="_blank" rel="noopener"><b>YouTube</b></a></li><li><a href="https://www.instagram.com/portillogamedev/" target="_blank" rel="noopener"><b>Instagram</b></a></li><li><a href="https://www.tiktok.com/@portillogamedev" target="_blank" rel="noopener"><b>TikTok</b></a></li><li><a href="https://discord.gg/dJ7SZ5UthG" target="_blank" rel="noopener"><b>Discord</b></a></li></ul></section>
+</main>
+<footer><span>© <span data-anio>2026</span> portillogamedev</span><span><a href="ysmael/">La Torre de Ysmael</a> &nbsp; <a href="garra/">G.A.R.R.A.</a> &nbsp; <a href="garra/apoya/"><span lang="es">Apoya</span><span lang="en">Support</span></a></span></footer>
+<div class="vigor" aria-hidden="true"></div><canvas class="ceniza" aria-hidden="true"></canvas>
+<script src="js/config.js"></script><script src="js/main.js?v=20261221"></script><script src="js/base.js?v=46"></script><script src="js/inicio.js?v=46"></script>
+</body>
+</html>
