@@ -1,0 +1,73 @@
+/* Oldenlighters: rueda de reconocimiento, oro viejo y vidriera. Sobre css/base.css. Cada tipo de reo tiene su color (--t) */
+@font-face{font-family:"Cinzel O";font-weight:400 900;src:url(fuentes/cinzel-completa.woff) format("woff");font-display:swap}
+:root{--tinta:#100c17;--luz:#f4bf57;--muro:#241b30}
+.brasa{--t:#ff7d42}.raiz{--t:#a2e04a}.marea{--t:#3ad3da}.trueno{--t:#ffd94a}.sombra{--t:#b384ff}.cristal{--t:#9ae0ff}.sol{--t:#8fb4ff}
+.boton{background:linear-gradient(#b9791c,#6d3f0b)}
+.cabecera nav a:hover,.cabecera [aria-current],a:hover{color:var(--luz)}
+
+/* portada: los reos contra la pared de medir */
+.rueda{position:relative;isolation:isolate;overflow:hidden;height:calc(var(--vh,1svh)*100);min-height:620px;padding-top:58px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(ellipse 62% 74% at 50% 58%,#8a5a2c,#43284a 52%,#1a1226 88%)}
+.rueda::before{content:"";position:absolute;inset:58px 0 0;z-index:-2;background:repeating-linear-gradient(transparent 0 calc(var(--vh,1svh)*7.4 - 2px),#f6dfb43d calc(var(--vh,1svh)*7.4 - 2px) calc(var(--vh,1svh)*7.4))}
+.rueda::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--vh,1svh)*13);z-index:-1;background:linear-gradient(#1b1226,var(--tinta))}
+.rueda h1{margin-top:calc(var(--vh,1svh)*5);font:400 min(10.4vw,calc(var(--vh,1svh)*19))/1 "Cinzel O",serif;color:#ffe0a0;text-shadow:0 .04em 0 #4a2208,0 .1em .3em #0009}
+.rueda .grande{margin-top:calc(var(--vh,1svh)*1.6);max-width:27em;padding-inline:var(--aire);text-shadow:0 2px 12px #000c}
+.fila{position:absolute;left:50%;bottom:calc(var(--vh,1svh)*2);translate:-50%;display:flex;justify-content:center;width:max-content}
+.fila a{display:block;width:min(29vw,calc(var(--vh,1svh)*60));margin-inline:calc(min(29vw,calc(var(--vh,1svh)*60))*-.165);transition:translate .25s,filter .25s;filter:drop-shadow(0 14px 12px #000a)}
+.fila a:nth-child(even){translate:0 calc(var(--vh,1svh)*-2.4);z-index:-1}
+.fila a:hover{translate:0 calc(var(--vh,1svh)*-3.4);filter:drop-shadow(0 0 22px var(--t))}
+.fila img{width:100%;height:auto}
+
+/* lore */
+.premisa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(30px,6vw,100px);align-items:center;padding:clamp(70px,calc(var(--vh,1svh)*13),150px) var(--aire)}
+.premisa h2{color:var(--luz)}.premisa p{margin-top:18px;max-width:31em}.premisa img{width:100%;height:auto}
+.rey{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(calc(var(--vh,1svh)*96),860px);padding:0 var(--aire) clamp(40px,calc(var(--vh,1svh)*8),90px)}
+.rey>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.rey::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--tinta),transparent 16% 42%,#100c17e6 84%,var(--tinta))}
+.rey div{max-width:48rem}.rey p{margin-top:16px}
+
+/* registro */
+.registro{padding:clamp(70px,calc(var(--vh,1svh)*12),140px) var(--aire);background:linear-gradient(var(--tinta),#1c1428 12% 88%,var(--tinta))}
+.registro>p{margin-top:14px;max-width:38em}
+.libro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(22px,3vw,52px);align-items:start;margin-top:36px}
+.celdas{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.celdas a{position:relative;display:block;overflow:hidden;text-decoration:none;background:linear-gradient(#35283f,#1d1526);transition:background .2s}
+.celdas img{width:100%;height:auto;scale:1.08;transition:scale .2s}
+.celdas b{position:relative;z-index:2;display:block;padding:3px 4px 6px;text-align:center;font:600 1.02rem/1.15 var(--barlow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0d0913}
+.celdas a::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 5px),#0b0810cc calc(25% - 5px) 25%);transition:translate .35s}
+.celdas a:hover::before,.celdas a[aria-current]::before{translate:0 -100%}
+.celdas a:hover img,.celdas a[aria-current] img{scale:1.2}
+.celdas a[aria-current]{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--t) 62%,#1d1526),#1d1526 78%)}.celdas a[aria-current] b{background:var(--t);color:#140d1c}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0 clamp(18px,2.4vw,38px);scroll-margin-top:76px}
+.ficha+.ficha{margin-top:60px}
+.js .ficha{display:none}.js .ficha.on{display:grid;margin:0}.js .fichas{position:sticky;top:76px}
+.retrato{align-self:start;background:repeating-linear-gradient(transparent 0 38px,#ffffff14 38px 40px),radial-gradient(circle at 50% 52%,color-mix(in srgb,var(--t) 48%,#1d1526),#1d1526 74%)}.retrato img{width:100%;height:auto}
+.ficha h3{font:400 clamp(2.2rem,3.9vw,3.7rem)/1 "Cinzel O",serif;color:var(--t)}
+.ficha .quien{margin-top:6px;font:600 1.3rem/1.25 var(--barlow)}
+.ficha .delito{margin-top:14px;font-size:1.34rem;line-height:1.3}
+.ficha dl{margin-top:16px;display:grid;gap:12px}.ficha dt{font:600 1.1rem/1.3 var(--barlow);color:var(--t)}.ficha dd{line-height:1.45}
+.ficha .poder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0 clamp(18px,2.4vw,38px);align-items:center;grid-column:1/-1;margin-top:20px}
+.poder video{width:100%;height:auto;aspect-ratio:16/9;background:#000}.poder h4{margin:0;font:600 1.5rem/1.15 var(--barlow);color:var(--t)}.poder p{margin-top:6px;line-height:1.45}
+
+/* siete tierras */
+.tierras{padding:clamp(70px,calc(var(--vh,1svh)*12),140px) 0 0}.tierras>h2,.tierras>p{margin-inline:var(--aire)}.tierras>p{margin-top:14px;max-width:38em}
+.tierras>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:38px}
+.tierra{grid-column:span 3;background:#1a1324}
+.tierra:first-child{grid-column:1/-1}
+.tierra figure{position:relative;overflow:hidden;aspect-ratio:16/9}.tierra:first-child figure{aspect-ratio:21/9}
+.tierra figure img:first-child{width:100%;height:100%;object-fit:cover}
+.tierra .guarda{position:absolute;right:3%;bottom:0;height:66%;width:auto;max-width:40%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 14px #000c)}
+.tierra>div{padding:clamp(16px,1.8vw,28px) var(--aire) clamp(24px,2.6vw,40px) clamp(18px,2.2vw,36px);border-top:4px solid var(--t)}.tierra:first-child>div{padding-left:var(--aire)}
+.tierra h3{font:400 clamp(1.6rem,2.7vw,2.7rem)/1.05 "Cinzel O",serif;color:var(--t)}.tierra p{margin-top:8px;line-height:1.35}
+
+/* cómo se juega y capturas */
+.juega{padding:clamp(70px,calc(var(--vh,1svh)*13),150px) var(--aire);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:34px clamp(30px,6vw,100px)}
+.juega dl{display:grid;gap:22px}.juega dt{font:600 1.7rem/1.1 var(--barlow);color:var(--luz)}.juega dd{margin-top:5px;max-width:36em}
+.capturas{padding:0 var(--aire) clamp(70px,calc(var(--vh,1svh)*12),140px)}.capturas div{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.capturas figure{position:relative}.capturas img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.capturas figcaption{padding-top:8px;line-height:1.35}
+.cierre{padding:clamp(60px,calc(var(--vh,1svh)*11),120px) var(--aire);background:linear-gradient(105deg,#6b3d12,#2a1733 64%)}.cierre p{max-width:31em;margin-top:16px}.cierre .acciones{margin-top:26px}
+
+@media(max-width:1100px){.libro{grid-template-columns:minmax(0,1fr)}.celdas{grid-template-columns:repeat(6,minmax(0,1fr))}.fichas{order:-1}.js .fichas{position:static}}
+@media(max-width:860px){.premisa,.juega{grid-template-columns:minmax(0,1fr)}.rueda h1{font-size:12.2vw;margin-top:calc(var(--vh,1svh)*7)}.fila a{width:min(50vw,calc(var(--vh,1svh)*40));margin-inline:calc(min(50vw,calc(var(--vh,1svh)*40))*-.14)}.tierra{grid-column:1/-1}.tierra>div{padding-left:var(--aire)}.tierra:first-child figure{aspect-ratio:16/9}}
+@media(max-width:620px){.celdas{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.celdas b{font-size:.92rem}.ficha,.ficha .poder{grid-template-columns:minmax(0,1fr)}.ficha h3{margin-top:16px}.retrato img{width:78%;margin:auto}.poder h4{margin-top:12px}.capturas div{grid-template-columns:minmax(0,1fr)}}
+/* móvil de pie: los cinco en tres filas, debajo del texto; la pared crece si no caben, nunca lo tapan */
+@media(max-width:860px) and (orientation:portrait){.rueda{height:auto;min-height:max(620px,calc(var(--vh,1svh)*100))}.fila{--a:min(54vw,calc(var(--vh,1svh)*28));position:static;translate:none;width:100%;flex-wrap:wrap;margin-top:auto;padding-top:calc(var(--a)*.04 + 18px)}.fila a,.fila a:nth-child(even){width:var(--a);margin:calc(var(--a)*-.1) calc(var(--a)*-.06) calc(var(--a)*-.04);translate:none;z-index:auto}.fila a:nth-child(1){order:1}.fila a:nth-child(2){order:2}.fila a:nth-child(3){order:5}.fila a:nth-child(4){order:3}.fila a:nth-child(5){order:4}}
